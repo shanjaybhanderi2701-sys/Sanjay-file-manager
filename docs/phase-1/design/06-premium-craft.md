@@ -315,3 +315,28 @@ Play Store shots are engineered to convert; a bare device on white is not accept
 **Rules:** headline ≤ 4 words per line, benefit-led (not feature-led); real UI, never lorem; one Iris CTA
 max per shot; calm — no burst badges, no "AD-FREE!!!" shouting. Production graphics (final copy, localized
 strings, 1080×1920 export) are an M7 release-assets task (APP-87), not part of this design pass.
+
+---
+
+## 12 · APK fidelity study (2026-07-02) — verified against the real reference
+
+The board supplied the actual reference APK. I pulled it, extracted resources with `aapt2`, and inspected
+assets directly (a live emulator run was attempted but the sandbox AVD was too flaky to drive interactively —
+static extraction gave the reliable signal). Findings that confirm / sharpen this pass:
+
+- **Package:** `files.fileexplorer.filemanager` (File Manager – XFolder by InShot Inc.), **v1.5.5.7**, targetSdk 35.
+- **Blue brand confirmed.** App accent reads **`#6194FF`** (a brighter periwinkle) with a very light tint
+  `#F2F7FF`; neutrals `#F8F9FB` (light bg) / `#121212` (dark bg). Our ratified `#2563EB` (+ `#4C7DF5`) is the
+  **same blue family, slightly deeper** — keep `#2563EB` as the ratified anchor; `#6194FF` is a fine light/hover tint.
+- **Glossy 3D folder brand illustration.** The splash/onboarding hero is a **glossy, translucent 3D blue
+  folder** with soft bokeh on a blue gradient. Adopted as *Filora's own* brand illustration (`#i-folder3d` in
+  the gallery) for the **empty state** (and available for splash/About). This is the biggest premium-feel
+  upgrade the APK revealed beyond the flat icon set. Engineering: ship as a vector drawable
+  `ic_folder_hero` (gradient + translucent front sheet + highlight ellipse) — no raster needed.
+- **Bright-blue primary CTAs.** Real screens use a full-width saturated blue button ("USE THIS FOLDER"). Our
+  `.cta` / `.cbtn` already match; keep the blue button as the single primary action per screen.
+- **Outlined folder-grid pickers.** The folder/volume picker uses a 2-column grid of **outlined** cards with a
+  simple leading glyph — lighter weight than our filled category tiles. Use outlined cards for *pickers*
+  (destination chooser, USB/SD browse root), filled colorful tiles for *category* entry points. (Future/optional.)
+- **Not copied.** We keep Filora's own icons, our deeper ratified blue, calmer density, and **ad-free** layout
+  (the reference carries ads / a premium upsell — our differentiator).

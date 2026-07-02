@@ -332,6 +332,16 @@
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M5.6 18.4l1.7-1.7M16.7 7.3l1.7-1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-sd" viewBox="0 0 24 24"><path d="M7 3h7l4 4v12.5A1.5 1.5 0 0 1 16.5 21h-9A1.5 1.5 0 0 1 6 19.5v-15A1.5 1.5 0 0 1 7 3Z" fill="currentColor"/><path d="M10 5.5v3M12.5 5.5v3M15 6v2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3" fill="currentColor"/><rect x="9.5" y="17" width="5" height="1.8" rx="0.9" fill="#fff"/></symbol>
+  <!-- Brand illustration: glossy 3D folder (Filora's own, grounded in the reference's splash motif) -->
+  <symbol id="i-folder3d" viewBox="0 0 64 64">
+    <defs>
+      <linearGradient id="f3a" x1="32" y1="12" x2="32" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9CC0FF"/><stop offset="1" stop-color="#2F6BF0"/></linearGradient>
+      <linearGradient id="f3b" x1="32" y1="24" x2="32" y2="52" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".96"/><stop offset="1" stop-color="#CFE0FF" stop-opacity=".82"/></linearGradient>
+    </defs>
+    <path d="M10 20a6 6 0 0 1 6-6h10.2l5 5.4H48a6 6 0 0 1 6 6V46a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6V20Z" fill="url(#f3a)"/>
+    <rect x="14.5" y="26.5" width="35" height="23.5" rx="6.5" fill="url(#f3b)"/>
+    <ellipse cx="25" cy="20.5" rx="11" ry="3.1" fill="#fff" opacity=".38"/>
+  </symbol>
 </defs></svg>
 
 <!-- ==================== PRIMARY SURFACES ==================== -->
@@ -530,7 +540,7 @@
   <div class="frame"><div class="phone"><div class="scroll nonav">
     <div class="status"><span>9:41</span><span></span></div>
     <div class="appbar"><span class="icon" style="color:var(--ink-2)"><svg><use href="#i-back"/></svg></span><div class="h1" style="font-size:19px">Downloads</div></div>
-    <div class="state"><div class="bloom" style="background:radial-gradient(circle at 50% 40%,var(--c-download-c),#fff)"><span class="icon" style="color:var(--c-download)"><svg><use href="#i-inbox"/></svg></span></div>
+    <div class="state"><div class="bloom" style="background:radial-gradient(circle at 50% 38%,#DCEAFF,#F4F6FC);box-shadow:var(--sh-2)"><span class="icon" style="width:72px;height:72px"><svg><use href="#i-folder3d"/></svg></span></div>
       <h4>Nothing here yet</h4><p>Files you download will land here. Pull down to refresh anytime.</p><div class="cta">Browse files</div></div>
   </div></div><div class="cap">Empty — friendly<span>Colorful bloom + accent CTA</span></div></div>
 
@@ -586,7 +596,9 @@
 <footer>
   <b style="color:#bcd3ff">Filora — InShot-feel craft pass (APP-134).</b> Realigned from the retired Iris pass to the ratified
   <code>#2563EB</code> blue system and the InShot/XFolder total feel, grounded in the Chief's benchmark study
-  (APP-112 <code>premium-design-reference</code>). Companion dark-first flow deck: <code>design/filora-screens/hifi-inshot/</code>
+  (APP-112 <code>premium-design-reference</code>) and <b>verified against the actual reference APK v1.5.5.7</b>
+  (app accent <code>#6194FF</code> — same blue family; glossy 3D folder brand illustration → see empty state;
+  bright-blue primary CTAs; outlined folder-grid pickers). Companion dark-first flow deck: <code>design/filora-screens/hifi-inshot/</code>
   (APP-141). Engineering token/icon map: <code>docs/phase-1/design/06-premium-craft.md</code> → defers to canonical
   <code>docs/phase-1/design/07-design-system.md</code> for APP-117/118. Kept: A-blend IA, 48dp / AA / TalkBack / RTL,
   Compose + M3. Calmer &amp; ad-free — that's our edge over the reference.
