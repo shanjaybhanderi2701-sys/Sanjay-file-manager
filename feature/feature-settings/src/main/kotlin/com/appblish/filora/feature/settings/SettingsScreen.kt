@@ -3,12 +3,15 @@ package com.appblish.filora.feature.settings
 import android.os.Build
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +35,7 @@ import com.appblish.filora.core.domain.model.SortOrder
 import com.appblish.filora.core.domain.model.ThemeMode
 import com.appblish.filora.core.domain.model.UserPreferences
 import com.appblish.filora.core.domain.model.ViewLayout
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 
 /**
  * Settings screen (M7 T7.1, FR-11.1/FR-11.2). Stateful entry wired into the nav
@@ -46,6 +50,12 @@ fun SettingsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    if (uiState.isLoading) {
+        Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
+        return
+    }
     SettingsContent(
         preferences = uiState.preferences,
         modifier = modifier,
@@ -87,7 +97,7 @@ fun SettingsContent(
             modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(FiloraSpacing.lg),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         // FR-11.1 — Appearance.
@@ -208,8 +218,8 @@ private fun NavRow(
                 .clickable(onClickLabel = onClickLabel, onClick = onClick)
                 .semantics { role = Role.Button }
                 .testTag(testTag)
-                .padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+                .padding(vertical = FiloraSpacing.sm),
+        verticalArrangement = Arrangement.spacedBy(FiloraSpacing.xxs),
     ) {
         Text(text = label, style = MaterialTheme.typography.bodyLarge)
         Text(
@@ -234,7 +244,7 @@ private fun SettingRow(
     label: String,
     content: @Composable () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(FiloraSpacing.sm)) {
         Text(text = label, style = MaterialTheme.typography.bodyLarge)
         content()
     }
@@ -252,10 +262,10 @@ private fun SwitchRow(
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.lg),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(FiloraSpacing.xxs)) {
             Text(text = label, style = MaterialTheme.typography.bodyLarge)
             Text(
                 text = description,
@@ -281,7 +291,7 @@ private fun <T> ChipGroup(
     onSelect: (T) -> Unit,
     testTagPrefix: String,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.sm)) {
         options.forEach { option ->
             FilterChip(
                 selected = option == selected,
