@@ -229,9 +229,8 @@ class BrowserViewModelTest {
 
         override suspend fun emptyTrash() = Result.Success(0)
 
-        override suspend fun purgeExpired(
-            retention: com.appblish.filora.core.domain.model.TrashRetention,
-        ) = Result.Success(0)
+        override suspend fun purgeExpired(retention: com.appblish.filora.core.domain.model.TrashRetention,) =
+            Result.Success(0)
     }
 
     private fun viewModel(

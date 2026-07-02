@@ -30,6 +30,14 @@ class AndroidFeatureConventionPlugin : Plugin<Project> {
             add("implementation", libs.findLibrary("androidx-navigation-compose").get())
             add("implementation", libs.findLibrary("androidx-hilt-navigation-compose").get())
             add("implementation", libs.findLibrary("kotlinx-coroutines-android").get())
+
+            // APP-175 — render feature screens on the JVM (Robolectric + Compose test rule)
+            // so the coverage aggregate measures the `*ScreenKt` composables. Mirrors the
+            // core-ui Roborazzi harness but for plain render/coverage tests (no golden PNGs).
+            add("testImplementation", platform(libs.findLibrary("androidx-compose-bom").get()))
+            add("testImplementation", libs.findLibrary("androidx-compose-ui-test-junit4").get())
+            add("testImplementation", libs.findLibrary("androidx-compose-ui-test-manifest").get())
+            add("testImplementation", libs.findLibrary("robolectric").get())
         }
     }
 }

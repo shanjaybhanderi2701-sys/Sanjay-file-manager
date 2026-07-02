@@ -22,6 +22,10 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
             defaultConfig.targetSdk = libs.targetSdkVersion
             defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
             testOptions.targetSdk = libs.targetSdkVersion
+            // Robolectric renders real Compose and reads merged Android resources on the JVM
+            // (core-ui Roborazzi; feature-module screen-render coverage tests, APP-175).
+            // Enabled library-wide so any module can host Robolectric unit tests.
+            testOptions.unitTests.isIncludeAndroidResources = true
         }
 
         dependencies {
