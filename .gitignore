@@ -11,3 +11,12 @@ build/
 local.properties
 *.hprof
 .kotlin/
+
+# Release/beta provisioning secrets — NEVER commit (APP-177)
+# Signing keystore + credentials (consumed via FILORA_RELEASE_* env vars / gradle props)
+keystore.properties
+*.jks
+*.keystore
+# Firebase config (contains project keys) — supply via CI secret, not the repo
+google-services.json
+**/google-services.json
