@@ -22,7 +22,10 @@
 ## 3. Build & signing
 
 - Release **AAB** with R8 minification + resource shrinking + baseline profiles.
-- Play App Signing; upload key stored securely (never in repo).
+- **Play App Signing enrolled** (Google-managed app signing key); our `FILORA_RELEASE_*`
+  key is the **upload key**, stored securely (never in repo). Enrollment decision +
+  internal-testing setup runbook: [`release-assets/play-internal-testing-setup.md`](release-assets/play-internal-testing-setup.md) (T175 / APP-181).
+- Play track for M17 beta = **Internal testing**; package id `com.appblish.filora` (`standard` flavor).
 - Separate `debug`/`release` configs; release is non-debuggable.
 
 ## 4. CI/CD pipeline
