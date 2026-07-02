@@ -46,3 +46,5 @@ from shipped code, the as-built docs above are authoritative):
 - [Store listing](release-assets/store-listing.md)
 - [Privacy policy](release-assets/privacy-policy.md)
 - [Data-safety form](release-assets/data-safety-form.md)
+- [Play internal-testing setup](release-assets/play-internal-testing-setup.md) — owner runbook for the beta track
+- [Beta release notes & tester onboarding](release-assets/beta-release-notes.md) — "What's new" + join/install guide
