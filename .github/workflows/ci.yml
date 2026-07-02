@@ -88,12 +88,9 @@ jobs:
       - name: Kover verify (strict gate — core-domain & core-data >= 70%, blocking)
         run: ./gradlew --no-daemon --stacktrace :core:core-domain:koverVerify :core:core-data:koverVerify
 
-      # Aggregate overall floor (50%) — ADVISORY for now: feature-module coverage sits
-      # ~46% and reaching 50% overall is tracked separately (feature VM/UI tests, not
-      # APP-174). Kept non-blocking so it reports without gating merges. Flip to blocking
-      # once feature coverage clears 50%.
-      - name: Kover verify (aggregate overall — advisory)
-        continue-on-error: true
+      # Aggregate overall floor (50%) — BLOCKING (APP-175): feature screen render tests
+      # (Robolectric, 2c07b36) pushed aggregate coverage above 50%; advisory removed.
+      - name: Kover verify (aggregate overall — blocking)
         run: ./gradlew --no-daemon --stacktrace koverVerify
 
       - name: Upload coverage report
