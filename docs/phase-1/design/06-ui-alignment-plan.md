@@ -105,3 +105,51 @@ estimate + go/no-go, with the Architect owning the Compose architecture call.
    defer the "you freed X" line until a usage-history store exists? Confirm.
 3. **Nav-rail at Medium vs Expanded** — spec §2 swaps to rail at ≥600dp (Medium). Confirm rail
    (not a navigation drawer) is wanted at the 600–839dp foldable-open width.
+
+---
+
+## 6. APP-118 execution log — items 1–2 migration + 5–7 audit (2026-07-02)
+
+**Items 1 + 2 (migration) — DONE.** Replaced the ad-hoc spacing/gap/padding `.dp` across the
+six feature modules with `FiloraSpacing` tokens (11 files), and routed the one raw tonal
+elevation through `FiloraElevation`. Every replacement is a **numerically identical** dp value
+(e.g. `16.dp → FiloraSpacing.lg`), so this is a zero-visual-change consistency pass.
+
+- **Intentionally left as raw `.dp`** (not spacing — out of the token's contract):
+  grid `GridCells.Adaptive(minSize = …)`, icon `size(…)`, component `width(…)`/`heightIn(…)`,
+  `border(2.dp)` stroke width, and `RoundedCornerShape(12.dp)` corner radius (radii belong to
+  `Shape.kt`, a separate token family).
+- **Two non-scale spacing values preserved** to avoid an unreviewed visual shift, flagged for
+  design: `SettingsScreen`/`AboutScreen` section gap `spacedBy(20.dp)` (between `lg`=16 and
+  `xl`=24) and `ConflictStrategyDialog` row `padding(vertical = 14.dp)` (between `md`=12 and
+  `lg`=16). Snap to a token only with a design call.
+- **Elevation:** `BatchActionBar` `tonalElevation = 3.dp → FiloraElevation.level2`. No other
+  explicit dialog/sheet elevation exists — dialogs/`ModalBottomSheet` use M3 defaults, so there
+  is nothing else to route.
+- **Motion:** the only animation in feature screens (Storage-story reveal) already uses
+  `FiloraMotion.STORY_REVEAL` + `EmphasizedDecelerate`. No raw `tween`/`durationMillis`
+  elsewhere — nothing to route.
+- **Scope note:** `core-ui/GridTile.kt` still has local `.dp` literals; core-ui shared
+  components are out of this task's "feature screens" scope and can be a follow-up.
+
+**Item 5 (type-role verify) — PASS.** `0` literal `fontSize`/`FontWeight` across
+`feature/*/src/main`; everything uses `MaterialTheme.typography` roles.
+
+**Item 6 (category tiles tonal, not type-coded) — PASS.** `CategoryHub` carries no per-category
+color (just `category` + `labelRes`); `GridTile` renders every hub as a uniform M3 `Card`
+(tonal surface) with a single `primary`-tinted icon. There are **no** seven type-coded colors,
+per spec §1.1 rule 1.
+
+**Item 7 (state coverage) — PASS (verify-only, no code needed).**
+| Screen | Loading | Empty | Error | Note |
+|---|---|---|---|---|
+| Browser | ✓ | ✓ | ✓ | full coverage |
+| Home | ✓ | ✓ | ✓ | full coverage |
+| Media hub (`MediaCategoryScreen`) | ✓ | n/a | graceful | grid always renders 7 hubs; per-tile "0 items" caption is the empty affordance; `buildHubTiles` degrades a failed scan to 0-count tiles by design |
+| Media detail | ✓ | ✓ | ✓ | full coverage |
+| Storage / LargestFiles / RecycleBin | ✓ | ✓ | ✓ / ✓ / — | RecycleBin has no error path (local trash rarely fails) |
+| Search | ✓ (`LinearProgressIndicator`) | ✓ (`EmptyState`) | — | grounding audit's "Empty only" is stale; Loading is present. No error state modeled: streaming local-tree search degrades to empty. A dedicated error UI is a VM-level follow-up, not this polish pass. |
+| Settings | ✓ (`CircularProgressIndicator`) | n/a | n/a | DataStore always yields defaults; Empty/Error are not meaningful |
+
+Both grounding-audit priority screens (search, settings) already meet their applicable states;
+the predicted gaps had been closed since §0 was measured.
