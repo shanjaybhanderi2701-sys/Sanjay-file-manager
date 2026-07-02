@@ -76,10 +76,15 @@ pass against the specs above; all copy and form answers are final.
 
 ## 10. GA exit checklist
 
-- [ ] All milestones M0–M7 complete and verified.
-- [ ] NFRs measured and passing.
-- [x] Store listing, privacy policy, data-safety form complete (text/answers
+> The staged-rollout **mechanism** (pipeline + runbook) is delivered under T7.8 (APP-88):
+> `.github/workflows/release.yml` + [`ga-rollout-runbook.md`](ga-rollout-runbook.md).
+> The unchecked items below are **owner/ops-gated execution**, not engineering work.
+
+- [ ] All milestones M0–M7 complete and verified. *(M0–M6 done; M7 = APP-46 in progress.)*
+- [ ] NFRs measured and passing. *(NFR-4 Tier-1 matrix green via T7.6 / APP-86; see `baseline-profile` CI job for perf NFRs.)*
+- [x] Store listing, privacy policy, data-safety form complete (T7.7 / APP-87; text/answers
       final in `release-assets/`; only M7 graphics production remains).
-- [ ] Signed AAB uploaded; staged rollout configured.
-- [ ] Monitoring/alerting on Play vitals in place.
+- [x] QA regression sign-off (T7.6 / APP-86) — the single blocking GA gate — **passed** (0 open P0/P1).
+- [ ] Signed AAB uploaded; staged rollout configured. *(Mechanism ready in `release.yml`; needs owner-provisioned `PLAY_SERVICE_ACCOUNT_JSON` + upload-key secrets — same gate as APP-188/APP-177 — then a `workflow_dispatch` promote.)*
+- [ ] Monitoring/alerting on Play vitals in place. *(Play Console vitals + Crashlytics wiring APP-114.)*
 - [ ] Original-IP review signed off (R10).
