@@ -255,7 +255,7 @@ private fun StorageStoryBar(
     Box(
         modifier =
             modifier
-                .height(FiloraSpacing.md)
+                .height(12.dp)
                 .clip(MaterialTheme.shapes.small)
                 .background(accent.copy(alpha = 0.12f))
                 .semantics { contentDescription = barDesc },
@@ -329,7 +329,7 @@ private fun rememberStoryMotionEnabled(): Boolean {
 private fun LargestFilesCard(onClick: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(FiloraSpacing.lg),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -338,7 +338,7 @@ private fun LargestFilesCard(onClick: () -> Unit) {
                 modifier = Modifier.size(28.dp),
                 tint = MaterialTheme.colorScheme.primary,
             )
-            Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(start = FiloraSpacing.md)) {
                 Text(
                     text = stringResource(R.string.storage_largest_files_title),
                     style = MaterialTheme.typography.titleMedium,
@@ -363,7 +363,7 @@ private fun LargestFilesCard(onClick: () -> Unit) {
 private fun RecycleBinCard(onClick: () -> Unit) {
     Card(modifier = Modifier.fillMaxWidth().clickable(onClick = onClick)) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            modifier = Modifier.fillMaxWidth().padding(FiloraSpacing.lg),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -372,7 +372,7 @@ private fun RecycleBinCard(onClick: () -> Unit) {
                 modifier = Modifier.size(28.dp),
                 tint = MaterialTheme.colorScheme.primary,
             )
-            Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+            Column(modifier = Modifier.weight(1f).padding(start = FiloraSpacing.md)) {
                 Text(
                     text = stringResource(R.string.recycle_bin_entry_title),
                     style = MaterialTheme.typography.titleMedium,
@@ -398,7 +398,7 @@ private fun VolumeCard(
     onOpenCategory: (StorageVolume, MediaCategory) -> Unit,
 ) {
     Card(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(FiloraSpacing.lg)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
                     imageVector = if (volume.volume.isRemovable) Icons.Outlined.SdStorage else Icons.Outlined.Storage,
@@ -411,7 +411,7 @@ private fun VolumeCard(
                     style = MaterialTheme.typography.titleMedium,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(start = 12.dp),
+                    modifier = Modifier.padding(start = FiloraSpacing.md),
                 )
             }
 
@@ -419,7 +419,7 @@ private fun VolumeCard(
             val fraction = if (total > 0L) (volume.volume.usedBytes.toFloat() / total).coerceIn(0f, 1f) else 0f
             LinearProgressIndicator(
                 progress = { fraction },
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = FiloraSpacing.md),
             )
             Text(
                 text =
@@ -431,7 +431,7 @@ private fun VolumeCard(
                     ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = FiloraSpacing.sm),
             )
 
             volume.categories.forEach { usage ->
@@ -441,7 +441,7 @@ private fun VolumeCard(
                         Modifier
                             .fillMaxWidth()
                             .clickable { onOpenCategory(volume.volume, usage.category) }
-                            .padding(vertical = 8.dp),
+                            .padding(vertical = FiloraSpacing.sm),
                 )
             }
         }
@@ -460,7 +460,7 @@ private fun CategoryRow(
             modifier = Modifier.size(24.dp),
             tint = MaterialTheme.colorScheme.primary,
         )
-        Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
+        Column(modifier = Modifier.weight(1f).padding(start = FiloraSpacing.md)) {
             Text(
                 text = stringResource(usage.category.labelRes),
                 style = MaterialTheme.typography.bodyLarge,

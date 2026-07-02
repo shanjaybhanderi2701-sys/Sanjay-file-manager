@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.appblish.filora.core.domain.model.FileItem
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 import com.appblish.filora.feature.browser.R
 
 /**
@@ -53,12 +54,15 @@ fun DestinationPickerDialog(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(bottom = 8.dp),
+                    modifier = Modifier.padding(bottom = FiloraSpacing.sm),
                 )
                 Box(modifier = Modifier.heightIn(min = 96.dp, max = 320.dp)) {
                     when {
                         picker.isLoading ->
-                            Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                            Box(
+                                Modifier.fillMaxWidth().padding(FiloraSpacing.xl),
+                                contentAlignment = Alignment.Center
+                            ) {
                                 CircularProgressIndicator()
                             }
 
@@ -106,7 +110,7 @@ private fun DestinationList(
                     text = stringResource(R.string.browser_dest_picker_empty),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(vertical = 12.dp),
+                    modifier = Modifier.padding(vertical = FiloraSpacing.md),
                 )
             }
         }
@@ -127,7 +131,7 @@ private fun PickerRow(
     onClick: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = FiloraSpacing.md),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         icon()
@@ -136,7 +140,7 @@ private fun PickerRow(
             style = MaterialTheme.typography.bodyLarge,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(start = 12.dp),
+            modifier = Modifier.padding(start = FiloraSpacing.md),
         )
     }
 }

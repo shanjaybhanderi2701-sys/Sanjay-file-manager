@@ -25,8 +25,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.appblish.filora.core.ui.image.MediaThumbnail
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 import com.appblish.filora.feature.media.R
 
 /**
@@ -102,7 +102,7 @@ fun ImagePreviewScreen(
 
         IconButton(
             onClick = onClose,
-            modifier = Modifier.align(Alignment.TopStart).padding(8.dp),
+            modifier = Modifier.align(Alignment.TopStart).padding(FiloraSpacing.sm),
         ) {
             Icon(
                 imageVector = Icons.Outlined.Close,
@@ -113,7 +113,7 @@ fun ImagePreviewScreen(
 
         IconButton(
             onClick = onOpenExternally,
-            modifier = Modifier.align(Alignment.TopEnd).padding(8.dp),
+            modifier = Modifier.align(Alignment.TopEnd).padding(FiloraSpacing.sm),
         ) {
             Icon(
                 imageVector = Icons.Outlined.OpenInNew,

@@ -73,6 +73,7 @@ import com.appblish.filora.core.domain.model.MediaCategory
 import com.appblish.filora.core.domain.model.StorageVolume
 import com.appblish.filora.core.ui.component.EmptyState
 import com.appblish.filora.core.ui.component.GridTile
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 
 /**
  * Home dashboard (M4 T4.6). Shows the media category counts as a grid of tiles,
@@ -213,9 +214,9 @@ private fun HomeDashboard(
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 140.dp),
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(FiloraSpacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(FiloraSpacing.md),
     ) {
         if (uiState.volumes.isNotEmpty()) {
             sectionHeader(storageTitle, Icons.Outlined.Storage)
@@ -259,7 +260,7 @@ private fun LazyGridScope.sectionHeader(
     item(span = { GridItemSpan(maxLineSpan) }) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.sm),
         ) {
             Icon(imageVector = icon, contentDescription = null)
             Text(text = title, style = MaterialTheme.typography.titleMedium)
@@ -282,7 +283,7 @@ private fun LazyGridScope.fileChipRow(
     item(span = { GridItemSpan(maxLineSpan) }) {
         Row(
             modifier = Modifier.horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.md),
         ) {
             items.forEach { item ->
                 FileChip(
@@ -365,10 +366,10 @@ private fun VolumeSummaryCard(
                 .fillMaxWidth()
                 .clickable { onOpenStorage() },
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(FiloraSpacing.lg)) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.md),
             ) {
                 Icon(
                     imageVector = if (volume.isRemovable) Icons.Outlined.SdStorage else Icons.Outlined.Storage,
@@ -387,7 +388,7 @@ private fun VolumeSummaryCard(
             val fraction = if (total > 0L) (volume.usedBytes.toFloat() / total).coerceIn(0f, 1f) else 0f
             LinearProgressIndicator(
                 progress = { fraction },
-                modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(top = FiloraSpacing.md),
             )
             Text(
                 text =
@@ -398,7 +399,7 @@ private fun VolumeSummaryCard(
                     ),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 8.dp),
+                modifier = Modifier.padding(top = FiloraSpacing.sm),
             )
         }
     }

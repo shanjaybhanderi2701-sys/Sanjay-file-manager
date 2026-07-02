@@ -16,7 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 import com.appblish.filora.feature.browser.R
 
 /**
@@ -38,8 +38,8 @@ fun OperationProgressSheet(
         sheetState = sheetState,
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = FiloraSpacing.xl, vertical = FiloraSpacing.sm),
+            verticalArrangement = Arrangement.spacedBy(FiloraSpacing.md),
         ) {
             Text(
                 text = stringResource(titleRes(operation.kind)),
@@ -65,7 +65,7 @@ fun OperationProgressSheet(
             }
             TextButton(
                 onClick = onCancel,
-                modifier = Modifier.align(Alignment.End).padding(bottom = 16.dp),
+                modifier = Modifier.align(Alignment.End).padding(bottom = FiloraSpacing.lg),
             ) {
                 Text(stringResource(R.string.browser_op_cancel))
             }

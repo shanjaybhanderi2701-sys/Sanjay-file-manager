@@ -29,6 +29,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.appblish.filora.core.domain.model.MediaCategory
 import com.appblish.filora.core.ui.component.GridTile
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 
 /**
  * Media category hubs (FR-6.1): a grid of the seven first-class categories —
@@ -66,9 +67,9 @@ internal fun MediaCategoryContent(
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 140.dp),
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(FiloraSpacing.lg),
+        horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.md),
+        verticalArrangement = Arrangement.spacedBy(FiloraSpacing.md),
     ) {
         items(uiState.tiles, key = { it.hub.name }) { tile ->
             val caption =

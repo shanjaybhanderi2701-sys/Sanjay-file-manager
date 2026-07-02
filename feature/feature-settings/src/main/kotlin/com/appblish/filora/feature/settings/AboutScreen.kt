@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 
 /** Privacy-policy destination shown on the About screen (FR-11). */
 private const val PRIVACY_POLICY_URL = "https://appblish.com/filora/privacy"
@@ -69,10 +70,10 @@ fun AboutContent(
             modifier
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(FiloraSpacing.lg),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(FiloraSpacing.xs)) {
             Text(text = "Filora", style = MaterialTheme.typography.titleLarge)
             Text(
                 text = "Version $versionName",
@@ -98,7 +99,7 @@ fun AboutContent(
             color = MaterialTheme.colorScheme.primary,
         )
         filoraOssLicenses().forEach { license ->
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(FiloraSpacing.xxs)) {
                 Text(text = license.name, style = MaterialTheme.typography.bodyLarge)
                 Text(
                     text = license.license,
@@ -125,7 +126,7 @@ private fun LinkRow(
                 .clickable(onClick = onClick)
                 .semantics { role = Role.Button }
                 .testTag(testTag)
-                .padding(vertical = 8.dp),
+                .padding(vertical = FiloraSpacing.sm),
     )
 }
 

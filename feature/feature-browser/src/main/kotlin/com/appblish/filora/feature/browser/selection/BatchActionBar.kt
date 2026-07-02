@@ -22,7 +22,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import com.appblish.filora.core.ui.theme.FiloraElevation
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 import com.appblish.filora.feature.browser.R
 
 /**
@@ -42,12 +43,12 @@ fun BatchActionBar(
     Surface(
         modifier = modifier.fillMaxWidth(),
         color = MaterialTheme.colorScheme.surfaceVariant,
-        tonalElevation = 3.dp,
+        tonalElevation = FiloraElevation.level2,
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp, vertical = 4.dp),
+                .padding(horizontal = FiloraSpacing.xs, vertical = FiloraSpacing.xs),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = onClearSelection) {
@@ -61,7 +62,7 @@ fun BatchActionBar(
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier
                     .weight(1f)
-                    .padding(start = 4.dp),
+                    .padding(start = FiloraSpacing.xs),
             )
             IconButton(onClick = onSelectAll) {
                 Icon(

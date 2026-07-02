@@ -26,13 +26,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.appblish.filora.core.domain.model.FileItem
 import com.appblish.filora.core.domain.model.FileTypeFilter
 import com.appblish.filora.core.ui.component.EmptyState
 import com.appblish.filora.core.ui.component.FileRow
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 
 /**
  * Search screen (FR-5.1 streaming name search, FR-5.2 type/size/date filters). The
@@ -84,7 +84,7 @@ internal fun SearchContent(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                    .padding(horizontal = FiloraSpacing.lg, vertical = FiloraSpacing.sm),
         )
 
         FilterChipRows(
@@ -197,8 +197,8 @@ private fun ChipScrollRow(content: @Composable () -> Unit) {
             Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                .padding(horizontal = FiloraSpacing.lg, vertical = FiloraSpacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         content()

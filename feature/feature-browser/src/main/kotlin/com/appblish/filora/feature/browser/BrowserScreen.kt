@@ -65,6 +65,7 @@ import com.appblish.filora.core.domain.model.ViewLayout
 import com.appblish.filora.core.ui.component.EmptyState
 import com.appblish.filora.core.ui.component.FileRow
 import com.appblish.filora.core.ui.component.GridTile
+import com.appblish.filora.core.ui.theme.FiloraSpacing
 import com.appblish.filora.feature.browser.dialog.CreateFolderDialog
 import com.appblish.filora.feature.browser.dialog.DeleteConfirmDialog
 import com.appblish.filora.feature.browser.dialog.DeleteConfirmation
@@ -384,13 +385,13 @@ private fun BrowserToolbar(
     onToggleHidden: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = FiloraSpacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = uiState.location.substringAfterLast('/').ifBlank { uiState.location },
             style = MaterialTheme.typography.titleMedium,
-            modifier = Modifier.weight(1f).padding(start = 8.dp),
+            modifier = Modifier.weight(1f).padding(start = FiloraSpacing.sm),
             maxLines = 1,
         )
         IconButton(onClick = onToggleHidden) {
@@ -497,7 +498,7 @@ private fun BrowserGrid(
     val context = LocalContext.current
     LazyVerticalGrid(
         columns = GridCells.Adaptive(minSize = 112.dp),
-        modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),
+        modifier = Modifier.fillMaxSize().padding(horizontal = FiloraSpacing.sm),
     ) {
         gridItems(entries, key = FileItem::path) { item ->
             val selected = selection.isSelected(item.path)
@@ -514,7 +515,7 @@ private fun BrowserGrid(
                     caption = item.subtitle(context),
                     modifier =
                         Modifier
-                            .padding(4.dp)
+                            .padding(FiloraSpacing.xs)
                             .then(rowGestures(onTap, onLongPress))
                             .then(
                                 if (selected) {
