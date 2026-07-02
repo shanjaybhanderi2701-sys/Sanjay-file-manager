@@ -152,9 +152,10 @@ kover {
         }
         total {
             verify {
-                // PM APP-36 Option A: 50% overall line coverage. The aggregate CI step is
-                // ADVISORY (non-blocking) until feature-module coverage clears 50%; the
-                // strict per-module gate above is what blocks merges today.
+                // PM APP-36 Option A: 50% overall line coverage. BLOCKING as of APP-175 —
+                // feature-module render tests (2c07b36) lifted aggregate line coverage to
+                // ~61% (instruction ~55%), so the advisory `continue-on-error` on the CI
+                // step was dropped (7c5ae7d). A red here now blocks the merge.
                 rule("Overall line coverage floor (APP-36)") {
                     minBound(50)
                 }
