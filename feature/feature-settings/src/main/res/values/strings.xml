@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Section headers -->
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_section_files">Files</string>
+
+    <!-- Appearance controls -->
+    <string name="settings_theme">Theme</string>
+    <string name="settings_dynamic_color">Dynamic color</string>
+    <string name="settings_dynamic_color_desc_supported">Use colors from your wallpaper (Material You).</string>
+    <string name="settings_dynamic_color_desc_unsupported">Requires Android 12 or newer.</string>
+
+    <!-- Files controls -->
+    <string name="settings_show_hidden">Show hidden files</string>
+    <string name="settings_show_hidden_desc">Display files and folders that start with a dot.</string>
+    <string name="settings_default_view">Default view</string>
+    <string name="settings_sort_by">Sort by</string>
+    <string name="settings_ascending_order">Ascending order</string>
+    <string name="settings_ascending_order_desc">Smallest / A→Z / oldest first.</string>
+    <string name="settings_folders_first">Folders first</string>
+    <string name="settings_folders_first_desc">Group folders before files.</string>
+
+    <!-- Theme mode chips -->
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+
+    <!-- Sort-by chips -->
+    <string name="settings_sortby_name">Name</string>
+    <string name="settings_sortby_size">Size</string>
+    <string name="settings_sortby_date">Date</string>
+    <string name="settings_sortby_type">Type</string>
+
+    <!-- About entry + screen (T139) -->
+    <string name="settings_section_about">About</string>
+    <string name="settings_about">About Filora</string>
+    <string name="settings_about_desc">Version, open-source licenses, and links.</string>
+    <string name="about_app_name">Filora</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_privacy_policy">Privacy policy</string>
+    <string name="about_privacy_policy_url" translatable="false">https://appblish.com/filora/privacy</string>
+    <string name="about_licenses">Open-source licenses</string>
+
+    <!-- Beta feedback channel (T177, M17) -->
+    <string name="settings_section_feedback">Feedback</string>
+    <string name="settings_send_feedback">Send feedback</string>
+    <string name="settings_send_feedback_desc">Tell us what\'s working and report bugs from the beta.</string>
+    <string name="settings_send_feedback_a11y">Send beta feedback by email</string>
+</resources>

@@ -18,7 +18,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -43,10 +45,12 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     SettingsContent(
         preferences = uiState.preferences,
         modifier = modifier,
         onOpenAbout = onOpenAbout,
+        onSendFeedback = { sendBetaFeedback(context) },
         actions =
             SettingsActions(
                 onThemeMode = viewModel::setThemeMode,
@@ -75,6 +79,7 @@ fun SettingsContent(
     preferences: UserPreferences,
     modifier: Modifier = Modifier,
     onOpenAbout: () -> Unit = {},
+    onSendFeedback: () -> Unit = {},
     actions: SettingsActions = SettingsActions(),
 ) {
     Column(
@@ -124,6 +129,18 @@ fun SettingsContent(
             description = "Version, open-source licenses, and links.",
             onClick = onOpenAbout,
             testTag = "open_about",
+        )
+
+        HorizontalDivider()
+
+        // T177 (M17) — beta feedback channel. Localized + a11y-labelled per acceptance.
+        SectionHeader(stringResource(R.string.settings_section_feedback))
+        NavRow(
+            label = stringResource(R.string.settings_send_feedback),
+            description = stringResource(R.string.settings_send_feedback_desc),
+            onClick = onSendFeedback,
+            testTag = "send_feedback",
+            onClickLabel = stringResource(R.string.settings_send_feedback_a11y),
         )
     }
 }
@@ -182,12 +199,13 @@ private fun NavRow(
     description: String,
     onClick: () -> Unit,
     testTag: String,
+    onClickLabel: String? = null,
 ) {
     Column(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onClick)
+                .clickable(onClickLabel = onClickLabel, onClick = onClick)
                 .semantics { role = Role.Button }
                 .testTag(testTag)
                 .padding(vertical = 8.dp),

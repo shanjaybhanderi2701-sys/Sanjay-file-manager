@@ -29,4 +29,10 @@
     <string name="settings_sortby_size">الحجم</string>
     <string name="settings_sortby_date">التاريخ</string>
     <string name="settings_sortby_type">النوع</string>
+
+    <!-- Beta feedback channel (T177, M17) -->
+    <string name="settings_section_feedback">الملاحظات</string>
+    <string name="settings_send_feedback">إرسال ملاحظات</string>
+    <string name="settings_send_feedback_desc">أخبرنا بما يعمل جيدًا وأبلغ عن الأخطاء في النسخة التجريبية.</string>
+    <string name="settings_send_feedback_a11y">إرسال ملاحظات النسخة التجريبية عبر البريد الإلكتروني</string>
 </resources>

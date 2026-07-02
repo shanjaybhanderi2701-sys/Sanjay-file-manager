@@ -31,5 +31,7 @@ class SettingsScreenTest {
         // FR-11.1 appearance toggle + the About entry point are the screen's key controls.
         composeRule.onNodeWithTag("dynamic_color").assertExists()
         composeRule.onNodeWithTag("open_about").assertExists()
+        // T177 (M17) — the beta feedback entry sits below About.
+        composeRule.onNodeWithTag("send_feedback").assertExists()
     }
 }
