@@ -82,11 +82,17 @@ jobs:
       - name: Kover aggregated report
         run: ./gradlew --no-daemon --stacktrace koverXmlReport koverHtmlReport
 
-      # Threshold enforcement is a Product Manager decision (APP-36 interaction c51ac274).
-      # The placeholder bounds (50% overall, 70% core-domain/core-data) are wired in
-      # build.gradle.kts but kept NON-BLOCKING until PM confirms. To turn the gate on,
-      # remove `continue-on-error` (and adjust the bounds to the confirmed values).
-      - name: Kover verify (placeholder thresholds — non-blocking pending PM)
+      # Strict per-module gate — BLOCKING (PM APP-36 Option A). core-domain & core-data
+      # line >= 70% (bounds in build.gradle.kts). core-data was ratcheted ~60% -> >=70%
+      # under APP-174 (now ~71%). A red here blocks the merge.
+      - name: Kover verify (strict gate — core-domain & core-data >= 70%, blocking)
+        run: ./gradlew --no-daemon --stacktrace :core:core-domain:koverVerify :core:core-data:koverVerify
+
+      # Aggregate overall floor (50%) — ADVISORY for now: feature-module coverage sits
+      # ~46% and reaching 50% overall is tracked separately (feature VM/UI tests, not
+      # APP-174). Kept non-blocking so it reports without gating merges. Flip to blocking
+      # once feature coverage clears 50%.
+      - name: Kover verify (aggregate overall — advisory)
         continue-on-error: true
         run: ./gradlew --no-daemon --stacktrace koverVerify
 

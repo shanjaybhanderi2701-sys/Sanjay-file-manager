@@ -22,14 +22,16 @@ plugins {
     alias(libs.plugins.kover)
 }
 
-// T170 (M16) — Kover coverage aggregation.
-// Measured modules apply Kover and are aggregated into a single root report. The gate
-// THRESHOLD VALUES are a Product Manager decision (see APP-36 interaction c51ac274);
-// until PM confirms, the placeholder bounds below are wired but kept NON-ENFORCING in
-// CI (the coverage job runs `koverVerify` with continue-on-error). Proposed defaults
-// from the APP-122 spec: 70% line for core-domain/core-data, 50% line overall.
-// :app and :baselineprofile are intentionally excluded (product flavors / test-only
-// module complicate variant selection and carry little measurable logic).
+// T170 (M16) — Kover coverage aggregation + gate.
+// Measured modules apply Kover and are aggregated into a single root report. Thresholds
+// are the PM Option A decision (APP-36 interaction c51ac274):
+//   - :core:core-domain / :core:core-data line >= 70% — ENFORCED / BLOCKING in CI.
+//     (APP-174 ratcheted core-data ~60% -> ~71% and turned its gate on.)
+//   - overall (aggregated) line >= 50% — target wired, ADVISORY in CI for now: feature
+//     modules sit ~46%, so the aggregate step runs non-blocking until feature VM/UI tests
+//     land (tracked separately). See .github/workflows/ci.yml Coverage job.
+// :app and :baselineprofile are excluded (product flavors / test-only module complicate
+// variant selection, little logic).
 val koverMeasuredModules =
     listOf(
         ":core:core-common",
@@ -46,6 +48,18 @@ val koverMeasuredModules =
     )
 val koverStrictModules = listOf(":core:core-domain", ":core:core-data")
 
+// Coverage should measure hand-written code, not DI plumbing. Hilt/Dagger emit
+// `*_Factory`, `HiltWrapper_*`, `hilt_aggregated_deps.*` and the module bindings
+// themselves; each carries a bytecode-retained annotation (verified via `javap` —
+// RuntimeInvisibleAnnotations), so we exclude by annotation rather than by fragile name
+// globs. Applied to per-module reports/verify and to the aggregate (APP-174).
+val koverExcludedAnnotations =
+    listOf(
+        "dagger.internal.DaggerGenerated",
+        "dagger.Module",
+        "dagger.hilt.processor.internal.aggregateddeps.AggregatedDeps",
+    )
+
 // Apply ktlint + detekt to every module from one place.
 subprojects {
     apply(plugin = rootProject.libs.plugins.ktlint.get().pluginId)
@@ -53,12 +67,18 @@ subprojects {
 
     if (path in koverMeasuredModules) {
         apply(plugin = rootProject.libs.plugins.kover.get().pluginId)
-        if (path in koverStrictModules) {
-            extensions.configure<KoverProjectExtension> {
-                reports {
+        val strict = path in koverStrictModules
+        extensions.configure<KoverProjectExtension> {
+            reports {
+                filters {
+                    excludes {
+                        annotatedBy(*koverExcludedAnnotations.toTypedArray())
+                    }
+                }
+                if (strict) {
                     verify {
-                        // PLACEHOLDER — 70% line for domain/data. Flip to enforced once PM confirms.
-                        rule("Line coverage (placeholder — pending PM APP-36 c51ac274)") {
+                        // ENFORCED — PM APP-36 Option A: 70% line for core-domain/core-data.
+                        rule("Line coverage floor (core-domain/core-data — APP-36 / APP-174)") {
                             minBound(70)
                         }
                     }
@@ -116,18 +136,26 @@ tasks.register("checkModuleDependencies") {
 }
 
 // T170 — pull every measured module into the aggregated root Kover report and wire the
-// overall (aggregated) placeholder gate. `koverXmlReport` / `koverHtmlReport` produce the
-// CI artifact; `koverVerify` enforces the rules (non-blocking in CI pending PM sign-off).
+// overall (aggregated) ENFORCING gate. `koverXmlReport` / `koverHtmlReport` produce the
+// CI artifact; `koverVerify` enforces the rules (blocking in CI — PM APP-36 Option A).
 dependencies {
     koverMeasuredModules.forEach { add("kover", project(it)) }
 }
 
 kover {
     reports {
+        // Mirror the per-module exclusions so the aggregate also ignores DI plumbing.
+        filters {
+            excludes {
+                annotatedBy(*koverExcludedAnnotations.toTypedArray())
+            }
+        }
         total {
             verify {
-                // PLACEHOLDER — 50% overall line coverage. Enforced once PM confirms values.
-                rule("Overall line coverage (placeholder — pending PM APP-36 c51ac274)") {
+                // PM APP-36 Option A: 50% overall line coverage. The aggregate CI step is
+                // ADVISORY (non-blocking) until feature-module coverage clears 50%; the
+                // strict per-module gate above is what blocks merges today.
+                rule("Overall line coverage floor (APP-36)") {
                     minBound(50)
                 }
             }
