@@ -9,6 +9,7 @@ import android.os.Build
 import android.util.Size
 import androidx.core.net.toUri
 import com.appblish.filora.core.common.dispatcher.IoDispatcher
+import com.appblish.filora.core.common.util.PathRedactor
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.ensureActive
@@ -82,7 +83,7 @@ class AndroidThumbnailLoader
                 BitmapFactory.Options().apply { inJustDecodeBounds = true }
             contentResolver.openInputStream(uri)?.use { input ->
                 BitmapFactory.decodeStream(input, null, bounds)
-            } ?: throw IOException("Cannot open $uri")
+            } ?: throw IOException(PathRedactor.redact("Cannot open $uri"))
 
             val options =
                 BitmapFactory.Options().apply {

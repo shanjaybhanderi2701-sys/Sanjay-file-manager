@@ -2,6 +2,7 @@ package com.appblish.filora.core.data.archive
 
 import com.appblish.filora.core.common.result.OperationError
 import com.appblish.filora.core.common.result.Result
+import com.appblish.filora.core.common.util.PathRedactor
 import com.appblish.filora.core.domain.model.ConflictStrategy
 import com.appblish.filora.core.domain.usecase.ConflictResolution
 import com.appblish.filora.core.domain.usecase.ConflictResolver
@@ -67,7 +68,9 @@ class ZipExtractor {
     ): Result<ExtractionSummary> {
         val base = destinationDir.canonicalFile
         if (!base.isDirectory && !base.mkdirs()) {
-            return Result.Error(OperationError.Io(IOException("Cannot create destination: ${base.path}")))
+            return Result.Error(
+                OperationError.Io(IOException(PathRedactor.redact("Cannot create destination: ${base.path}")))
+            )
         }
 
         return try {
@@ -107,8 +110,10 @@ class ZipExtractor {
         counters: Counters,
     ) {
         // A traversal entry escaping the base fails the whole archive (mapped to Io by the caller).
+        // The escaping entry name is attacker-supplied user content; keep only the reason
+        // (drop the name) so a zip-slip attempt can't seed diagnostics with a crafted path.
         val target = resolveWithinBase(base, entry.name)
-            ?: throw IOException("Zip entry escapes target: ${entry.name}")
+            ?: throw IOException("Zip entry escapes target")
         if (isDirectoryEntry(entry)) {
             if (materialiseDirectory(target)) counters.createdDirectories++
         } else {

@@ -2,6 +2,7 @@ package com.appblish.filora.core.data.archive
 
 import com.appblish.filora.core.common.result.OperationError
 import com.appblish.filora.core.common.result.Result
+import com.appblish.filora.core.common.util.PathRedactor
 import java.io.File
 import java.io.IOException
 import java.util.zip.ZipEntry
@@ -53,7 +54,9 @@ class ZipCompressor {
 
         val parent = destination.canonicalFile.parentFile
         if (parent != null && !parent.isDirectory && !parent.mkdirs()) {
-            return Result.Error(OperationError.Io(IOException("Cannot create destination dir: ${parent.path}")))
+            return Result.Error(
+                OperationError.Io(IOException(PathRedactor.redact("Cannot create destination dir: ${parent.path}")))
+            )
         }
 
         val planned = sources.flatMap(::planEntries)
