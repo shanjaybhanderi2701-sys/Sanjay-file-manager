@@ -24,11 +24,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.appblish.filora.core.domain.model.MediaCategory
 import com.appblish.filora.core.ui.component.GridTile
+import com.appblish.filora.core.ui.theme.FiloraGridDensity
 import com.appblish.filora.core.ui.theme.FiloraSpacing
 
 /**
@@ -65,7 +65,7 @@ internal fun MediaCategoryContent(
     }
 
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 140.dp),
+        columns = GridCells.Adaptive(minSize = FiloraGridDensity.media),
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(FiloraSpacing.lg),
         horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.md),

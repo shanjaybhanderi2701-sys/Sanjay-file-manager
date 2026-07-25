@@ -73,6 +73,7 @@ import com.appblish.filora.core.domain.model.MediaCategory
 import com.appblish.filora.core.domain.model.StorageVolume
 import com.appblish.filora.core.ui.component.EmptyState
 import com.appblish.filora.core.ui.component.GridTile
+import com.appblish.filora.core.ui.theme.FiloraGridDensity
 import com.appblish.filora.core.ui.theme.FiloraSpacing
 
 /**
@@ -212,7 +213,7 @@ private fun HomeDashboard(
     val folderCaption = stringResource(R.string.home_chip_folder)
     val fileCaption = stringResource(R.string.home_chip_file)
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 140.dp),
+        columns = GridCells.Adaptive(minSize = FiloraGridDensity.media),
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(FiloraSpacing.lg),
         horizontalArrangement = Arrangement.spacedBy(FiloraSpacing.md),

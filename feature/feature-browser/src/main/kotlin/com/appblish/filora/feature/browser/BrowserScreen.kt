@@ -65,6 +65,7 @@ import com.appblish.filora.core.domain.model.ViewLayout
 import com.appblish.filora.core.ui.component.EmptyState
 import com.appblish.filora.core.ui.component.FileRow
 import com.appblish.filora.core.ui.component.GridTile
+import com.appblish.filora.core.ui.theme.FiloraGridDensity
 import com.appblish.filora.core.ui.theme.FiloraSpacing
 import com.appblish.filora.feature.browser.dialog.CreateFolderDialog
 import com.appblish.filora.feature.browser.dialog.DeleteConfirmDialog
@@ -497,7 +498,7 @@ private fun BrowserGrid(
 ) {
     val context = LocalContext.current
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 112.dp),
+        columns = GridCells.Adaptive(minSize = FiloraGridDensity.browser),
         modifier = Modifier.fillMaxSize().padding(horizontal = FiloraSpacing.sm),
     ) {
         gridItems(entries, key = FileItem::path) { item ->
